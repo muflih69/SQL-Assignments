@@ -1,0 +1,31 @@
+use exam;
+select * from electronicssales;
+select upper(product) from electronicssales;
+select distinct upper(product) from electronicssales;
+select lower(category) from electronicssales;
+select length(customer) from electronicssales;
+select concat(customer," is from ",city) as customers_city from electronicssales;
+select substring(customer,2,4) from electronicssales;
+select left(customer,4) from electronicssales;
+select right(customer,2) from electronicssales;
+select trim("  aadhi  ");
+select replace(customer,"a","@") from electronicssales;
+select reverse(customer) from electronicssales;
+select customer,instr(customer,"a") from electronicssales group by customer;
+select now();
+select curdate();
+select curtime();
+
+use world;
+show tables;
+select * from sales;
+select year(orderdate) from sales;
+select month(orderdate) from sales;
+select day(orderdate) from sales;
+select dayname(orderdate) from sales;
+select monthname(orderdate) from sales;
+select datediff(orderdate,"2026-02-10") from sales;
+select date_add("2026-11-12",interval 10 day);
+select date_sub("2026-11-12",interval 10 day);
+select last_day("2026-02-12");
+

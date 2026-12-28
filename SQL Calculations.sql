@@ -1,0 +1,48 @@
+use aadhi;
+select * from amazon;
+show tables;
+create table employees1(EmployeeID int primary key, EmployeeName varchar(50) not null,Age int, Gender varchar(10),Department varchar(30),salary decimal(10,2),JoiningDate date ,Email varchar(100) unique);
+desc employees2;
+drop table restuarant;
+insert into employees1 values(101,"Shemil",25,"Male","IT",35000,"2024-01-15","shemil@gmail.com"),(102,"Shibila",24,"Female","HR",28000,"2024-03-10","shibila@gmail.com"),(103,"Fuaad",26,"Male","Finance",42000,"2023-06-20","fuaad@gmail.com"),(104,"Ziya",23,"Female","IT",50000,"2022-11-05","ziya@gmail.com"),(105,"Anchana",24,"Female","IT",32000,"2023-08-12","anchana@gmail.com"),(106,"Hajira",25,"Female","Sales",38000,"2024-02-25","hajira@gmail.com");
+insert into employees1 values(120,null,25,"Male","IT",35000,"2024-01-15","shemil@gmail.com");
+create table employees2(EmployeeID int primary key, EmployeeName varchar(50) not null,Age int, Gender varchar(10) ,Department varchar(30) default "Data Analytics",salary decimal(10,2),JoiningDate date ,Email varchar(100) unique);
+insert into employees2 (EmployeeID,employeeName,Age,Gender,Email) values(101,"shemil",21,"Male","shemil@gmail.com");
+drop database aadhi;
+show databases;
+create database world;
+use world;
+create table amazon(customerid int primary key,customername varchar(50) not null,phoneno bigint,email varchar(100) unique,status varchar(50) default"paid");
+select * from amazon;
+insert into amazon (customerid,customername,phoneno,email) values(1104,"clint",5852942941,"clint@gmail.com"),(1102,"natasha",9348126731,"natasha@gmail.com"),
+(1103,"tom",9348126731,"tom@gmail.com");
+alter table amazon add column product varchar(100); 
+update amazon set product = "shirt" where customerid = 1101;
+alter table amazon modify column customername varchar(80);
+desc amazon;
+
+create table people(id int,name varchar(50),age int,gender varchar(30));
+insert into people values(001,"Tony",45,"Male"),(002,"Natasha",34,"Female"),(003,"Bruce",42,"Male");
+select * from sales;
+alter table people rename column name to full_name;
+rename table people to peoples;
+select full_name,age from peoples;
+insert into peoples values(004,"stephen",38,"Male"),(005,"clin",29,"Male");
+select * from peoples where age>35;
+alter table peoples add column Marks int;
+update peoples set Marks=58 where id=5;
+set sql_safe_updates=0;  
+alter table sales modify column orderdate date; 
+select product from sales;
+select sum(totalamount) from sales;
+select avg(totalamount) from sales;
+select max(quantity) from sales;
+select min(quantity) from sales;
+select sum(totalamount) as grandtotal from sales;
+select * from sales order by totalamount asc;
+select customer,quantity from sales order by quantity desc;
+select product,avg(totalamount) as Average_amount from sales group by product order by average_amount asc;
+select product,sum(quantity) from sales group by product;
+select customer,sum(totalamount) from sales group by customer;
+select product,max(quantity) as total_quantity from sales group by product;
+
